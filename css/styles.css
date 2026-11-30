@@ -89,6 +89,10 @@ nav ul {
     gap: 2rem;
 }
 
+.nav-checkbox{
+    display: none;
+}
+
 .header-actions {
     display: flex;
     gap: 1rem;
@@ -378,9 +382,7 @@ footer {
 @media (max-width:768px){
 
     header .container{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+        flex-wrap: wrap;
     }
 
     .menu-toggle{
@@ -389,16 +391,31 @@ footer {
 
     nav{
         display: none;
+        width: 100%;
+        padding: 1rem 0;
     }
 
     .header-actions{
         display: none;
+        width: 100%;
+        padding-bottom: 1rem;
+        justify-content: center;
     }
 
     nav ul {
         flex-direction: column;
         align-items: center;
         gap:1rem;
+    }
+
+    .nav-checkbox:checked ~ nav{
+        display: block;
+    }
+
+    .nav-checkbox:checked ~ .header-actions{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
 
     .vorteile-grid{
