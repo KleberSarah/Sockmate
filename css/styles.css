@@ -1366,42 +1366,154 @@ form textarea:focus-visible {
 
 /* Spendenprojekte Seite Layout */
 .page-header {
-    text-align: center;
-    padding: 40px 0 20px;
+.impressum address {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+
 }
 
+.about-section h2 {
+    margin-bottom: 2rem;
+    margin-top: 2rem;
+    font-size: 2rem;
+    text-align: left;
+}
+
+.about-section h3 {
+    margin-bottom: 0.5rem;
+    margin-top: 2rem;
+    font-size: 1.5rem;
+    text-align: left;
+}
+.about-section p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+
+}
+
+.about-section {
+    margin-bottom: 3rem;
+    line-height: 1.6;
+
+}
+
+.about-image {
+    width: 500px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-left: 0rem;
+    border-radius: 10px;
+}
+
+
+@media (max-width:768px){
+
+    header .container{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .menu-toggle{
+        display: block;
+    }
+
+    nav{
+        display: none;
+    }
+
+    .header-actions{
+        display: none;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap:1rem;
+    }
+
+    .vorteile-grid{
+
+        grid-template-columns:1fr;
+    }
+
+     .produkte-grid {
+
+        grid-template-columns: 1fr;
+    }
+    .footer-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+}/* Spendenprojekte Seite Layout */
+/* Einführungsbereich mit Überschrift und Text */
+.spendenprojekte {
+    padding: 4rem 0;
+    text-align: center;
+    background-color: var(--color-surface);
+}
+
+/* Hauptüberschrift der Spendenprojekt-Seite */
+.spendenprojekte h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Einleitungstext unter der Überschrift */
+.spendenprojekte p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--color-secondary);
+    font-size: 1.1rem;
+}
+
+/* Bereich mit allen Spendenprojekten */
+.donation-projects {
+    padding: 4rem 0;
+}
+
+/* Liste bzw. Stapel der einzelnen Spendenprojekte */
 .donation-list {
     display: flex;
     flex-direction: column;
-    gap: 40px;
-    margin-bottom: 50px;
+    gap: 2rem;
 }
 
+/* Eine einzelne Spendenprojekt-Karte */
 .donation-card {
-    background-color: #fff;
-    border-radius: 8px;
-    padding: 24px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.donation-card h2 {
-    margin-bottom: 20px;
+/* Leichter Effekt, wenn man mit der Maus über eine Karte fährt */
+.donation-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Überschrift eines einzelnen Projekts */
+.donation-card h3 {
+    margin-bottom: 1.5rem;
 }
 
 .donation-content {
-    display: flex;
-    gap: 24px;
-    align-items: flex-start;
+    display: flex; 
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
 }
 
 .donation-image {
-    flex: 0 0 300px; /* Breite des Bild-Bereichs */
-}
-
-.donation-image img {
-    width: 100%;
-    height: auto;
-    border-radius: 6px;
+    width: 300px;
+    max-width: 100%;
+    height: auto; 
+    display: block;
+    border-radius: 12px;
     object-fit: cover;
 }
 
@@ -1410,34 +1522,28 @@ form textarea:focus-visible {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 1rem;
 }
 
+/* Button-ähnlicher Link für "Mehr lesen" */
 .read-more-btn {
     display: inline-block;
-    padding: 8px 16px;
-    background-color: #333;
-    color: #fff;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--color-accent);
+    color: #ffffff;
     text-decoration: none;
-    border-radius: 4px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: opacity 0.3s ease;
 }
 
+/* Effekt beim Überfahren des Links */
 .read-more-btn:hover {
-    background-color: #555;
+    opacity: 0.75;
 }
 
-/* Responsive Ansicht für kleine Bildschirme */
-@media (max-width: 768px) {
-    .donation-content {
-        flex-direction: column;
-    }
-    
-    .donation-image {
-        flex: 1 1 100%;
-        width: 100%;
-    }
-    
-.product-button:focus-visible {
+/* Tastaturfokus für den Link, wichtig für Barrierefreiheit */
+.read-more-btn:focus-visible {
     outline: 3px solid var(--color-accent);
     outline-offset: 3px;
 }
@@ -1575,6 +1681,48 @@ form textarea:focus-visible {
 }
 
 .product-button:focus-visible {
+}
+
+.project-suggestion {
+    background-color: var(--color-surface);
+    padding: 3rem;
+    border-radius: 16px;
+    margin-top: 3rem;
+    text-align: center;
+}
+
+/* Überschrift im Vorschlagsbereich */
+.project-suggestion h3 {
+    margin-bottom: 1rem;
+}
+
+/* Textabsätze im Vorschlagsbereich */
+.project-suggestion p {
+    max-width: 700px;
+    margin: 0 auto 1rem;
+    color: var(--color-secondary);
+}
+
+/* Button zum Öffnen der Kontaktseite */
+.project-suggestion-button {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.9rem 1.5rem;
+    background-color: var(--color-accent);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 999px;
+    font-weight: bold;
+    transition: opacity 0.3s ease;
+}
+
+/* Effekt beim Überfahren des Buttons */
+.project-suggestion-button:hover {
+    opacity: 0.75;
+}
+
+/* Tastaturfokus für den Button */
+.project-suggestion-button:focus-visible {
     outline: 3px solid #ff6b35;
     outline-offset: 3px;
 }
@@ -1583,69 +1731,7 @@ form textarea:focus-visible {
 
 @media (max-width: 768px) {
 
-    .product-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .product-filter {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
-    }
-
-    .product-filter h2 {
-        grid-column: 1 / -1;
-    }
-
-    .product-item {
-        grid-template-columns: 120px 1fr;
-        gap: 1rem;
-    }
-
-    .product-item img {
-        height: 130px;
-    }
-
-}
-.impressum address {
-    margin-bottom: 1rem;
-    line-height: 1.6;
-
-}
-
-.about-section h2 {
-    margin-bottom: 2rem;
-    margin-top: 2rem;
-    font-size: 2rem;
-    text-align: left;
-}
-
-.about-section h3 {
-    margin-bottom: 0.5rem;
-    margin-top: 2rem;
-    font-size: 1.5rem;
-    text-align: left;
-}
-.about-section p {
-    margin-bottom: 1rem;
-    line-height: 1.6;
-
-}
-
-.about-section {
-    margin-bottom: 3rem;
-    line-height: 1.6;
-
-}
-
-.about-image {
-    width: 500px;
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin-left: 0rem;
-    border-radius: 10px;
-}
+   
 
 
 /* =========================================================
@@ -1740,6 +1826,88 @@ form textarea:focus-visible {
         text-align: center;
     }
 
+     .product-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .product-filter {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .product-filter h2 {
+        grid-column: 1 / -1;
+    }
+
+    .product-item {
+        grid-template-columns: 120px 1fr;
+        gap: 1rem;
+    }
+
+    .product-item img {
+        height: 130px;
+    }
+
+    .impressum address {
+        margin-bottom: 1rem;
+        line-height: 1.6;
+
+    }
+
+    .about-section h2 {
+        margin-bottom: 2rem;
+        margin-top: 2rem;
+        font-size: 2rem;
+        text-align: left;
+    }
+
+    .about-section h3 {
+        margin-bottom: 0.5rem;
+        margin-top: 2rem;
+        font-size: 1.5rem;
+        text-align: left;
+    }
+
+    .about-section p {
+        margin-bottom: 1rem;
+        line-height: 1.6;
+
+    }
+
+    .about-section {
+        margin-bottom: 3rem;
+        line-height: 1.6;
+
+    }
+
+    .about-image {
+        width: 500px;
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin-left: 0rem;
+        border-radius: 10px;
+    }
+
+    .donation-content {
+        flex-direction: column;
+    }
+    /* Bilder werden auf Handys kleiner dargestellt */
+    .donation-image {
+        width: 100%;
+    }
+
+    /* Karten erhalten weniger Innenabstand */
+    .donation-card {
+        padding: 1.5rem;
+    }
+
+    /* Der Vorschlagsbereich wird kompakter */
+    .project-suggestion {
+        padding: 2rem;
+    }
+
 }
 
 .sock-animation{
@@ -1787,3 +1955,4 @@ form textarea:focus-visible {
         0% { opacity: 0; transform: translateY(30px);}
         100% {opacity: 1; transform: translateY(0);}
     }
+}
