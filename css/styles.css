@@ -23,12 +23,12 @@ body {
 }
 
 section {
-    border: 3px solid var(--color-border);
+    
     min-height: 200px;
 }
 
 header {
-    border-bottom: 1px solid var(--color-border);
+    
     background-color: var(--color-surface);
 
     position: sticky;
@@ -327,16 +327,50 @@ footer {
 @media (prefers-color-scheme: dark){
 
         :root{
-            --color-primary:#D8F1DC;
-            --color-background: #A7D8AE;
-            --color-surface:#0F1411; 
-            --color-secondary: #18211B;
-            --color-accent: #63C96A;
-            --color-border: #2A3A2D;
+            --color-primary:#E8F5E9;
+            --color-background: #0F1512;
+            --color-surface:#18221D; 
+            --color-secondary: #18221D;
+            --color-accent: #52B788;
         }
 
-        body{
-        background:red !important;
+
+        header{
+            background-color: var(--color-surface);
+        }
+
+        nav a,
+        .header-actions a{
+            color: var(--color-primary);
+        }
+
+        .vorteil-card, 
+        .product-card{
+            background-color: var(--color-surface);
+            color: var(--color-primary);
+            
+        }
+
+        .hero-btn,
+        .product-button,
+        .charity-button,
+        .header-actions a:last-child{
+            color: #0F1512;
+            font-weight: bold;
+        }
+
+        p, h1, h2, h3, .charity-text{
+            color: var(--color-primary);
+        }
+
+        body {
+            background-color: var(--color-background);
+            color: var(--color-primary);
+        }
+
+        footer{
+            background-color: #090D0B;
+            color: var(--color-primary);
         }
 }
 
