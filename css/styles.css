@@ -122,7 +122,7 @@ nav ul {
     padding: 2rem;
 }
 
-.hero h1 {
+.hero h2 {
     font-size: 4rem;
     margin-bottom: 1rem;
 
@@ -647,7 +647,7 @@ body:has(.product-layout) .hero {
     letter-spacing: 1px;
 }
 
-.hero-text h1 {
+.hero-text h2 {
     margin: 1rem 0;
     font-size: clamp(2.8rem, 5vw, 4.5rem);
     line-height: 1.05;
@@ -709,20 +709,24 @@ body:has(.product-layout) .hero {
     cursor: pointer;
 }
 
-.filter-search-button {
-    display: block;
+.filter-help {
     margin-top: 0.25rem;
-    padding: 0.8rem 1rem;
-    border-radius: 50px;
-    background: var(--color-primary);
-    color: white;
-    font-weight: bold;
-    text-align: center;
-    transition: background 0.3s;
+    color: var(--color-secondary);
+    font-size: 0.85rem;
 }
 
-.filter-search-button:hover {
-    background: var(--color-accent);
+.filter-confirm-button {
+    align-self: flex-start;
+    margin-top: 0.75rem;
+    padding: 0.45rem 0.7rem;
+    border: 0;
+    border-radius: 10px;
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 .product-list {
@@ -770,9 +774,17 @@ body:has(.product-layout) .hero {
 .product-layout:has(#filter-colorful:checked):has(#filter-family-set:checked) .variant-colorful.variant-family,
 .product-layout:has(#filter-colorful:checked):has(#filter-fourer-set:checked) .variant-colorful.variant-fourer,
 .product-layout:has(#filter-yellow:checked):has(#filter-single-set:checked) .variant-yellow.variant-single,
+.product-layout:has(#filter-yellow:checked):has(#filter-family-set:checked) .variant-yellow.variant-family,
+.product-layout:has(#filter-yellow:checked):has(#filter-fourer-set:checked) .variant-yellow.variant-fourer,
 .product-layout:has(#filter-pink:checked):has(#filter-single-set:checked) .variant-pink.variant-single,
+.product-layout:has(#filter-pink:checked):has(#filter-family-set:checked) .variant-pink.variant-family,
+.product-layout:has(#filter-pink:checked):has(#filter-fourer-set:checked) .variant-pink.variant-fourer,
 .product-layout:has(#filter-green:checked):has(#filter-single-set:checked) .variant-green.variant-single,
-.product-layout:has(#filter-blue:checked):has(#filter-single-set:checked) .variant-blue.variant-single {
+.product-layout:has(#filter-green:checked):has(#filter-family-set:checked) .variant-green.variant-family,
+.product-layout:has(#filter-green:checked):has(#filter-fourer-set:checked) .variant-green.variant-fourer,
+.product-layout:has(#filter-blue:checked):has(#filter-single-set:checked) .variant-blue.variant-single,
+.product-layout:has(#filter-blue:checked):has(#filter-family-set:checked) .variant-blue.variant-family,
+.product-layout:has(#filter-blue:checked):has(#filter-fourer-set:checked) .variant-blue.variant-fourer {
     display: flex;
 }
 
@@ -792,7 +804,7 @@ body:has(.product-layout) .hero {
     left: 0.85rem;
     z-index: 1;
     display: flex;
-    max-width: 110px;
+    max-width: 130px;
     flex-wrap: nowrap;
     gap: 0.25rem;
 }
@@ -919,9 +931,34 @@ body:has(.product-layout) .hero {
     padding: 0;
     margin: -1px;
 }
+/* SockMate product detail page styles */ 
 
 .product-detail-page {
     padding: 2rem 0 5rem;
+}
+
+.product-detail-page .family-detail-breadcrumb,
+.product-detail-page .family-detail,
+.product-detail-page .fourer-detail-breadcrumb,
+.product-detail-page .fourer-detail {
+    display: none;
+}
+
+.product-detail-page:has(.family-detail input:target) .product-detail-breadcrumb:not(.family-detail-breadcrumb),
+.product-detail-page:has(.family-detail input:target) .product-detail-grid:not(.family-detail),
+.product-detail-page:has(.fourer-detail input:target) .product-detail-breadcrumb:not(.fourer-detail-breadcrumb),
+.product-detail-page:has(.fourer-detail input:target) .product-detail-grid:not(.fourer-detail) {
+    display: none;
+}
+
+.product-detail-page:has(.family-detail input:target) .family-detail-breadcrumb,
+.product-detail-page:has(.fourer-detail input:target) .fourer-detail-breadcrumb {
+    display: block;
+}
+
+.product-detail-page:has(.family-detail input:target) .family-detail,
+.product-detail-page:has(.fourer-detail input:target) .fourer-detail {
+    display: grid;
 }
 
 .product-detail-breadcrumb {
@@ -1001,6 +1038,7 @@ body:has(.product-layout) .hero {
     min-height: 440px;
     align-items: center;
     justify-content: center;
+    align-self: flex-start;
     margin-top: 0.5rem;
     border-radius: 12px;
     background: #f1f2f7;
@@ -1028,9 +1066,17 @@ body:has(.product-layout) .hero {
 #family-detail-black:checked ~ .detail-image-stage .family-detail-img-black,
 #family-detail-white:checked ~ .detail-image-stage .family-detail-img-white,
 #family-detail-colorful:checked ~ .detail-image-stage .family-detail-img-colorful,
+#family-detail-blue:checked ~ .detail-image-stage .family-detail-img-blue,
+#family-detail-yellow:checked ~ .detail-image-stage .family-detail-img-yellow,
+#family-detail-green:checked ~ .detail-image-stage .family-detail-img-green,
+#family-detail-pink:checked ~ .detail-image-stage .family-detail-img-pink,
 #fourer-detail-black:checked ~ .detail-image-stage .fourer-detail-img-black,
 #fourer-detail-white:checked ~ .detail-image-stage .fourer-detail-img-white,
-#fourer-detail-colorful:checked ~ .detail-image-stage .fourer-detail-img-colorful {
+#fourer-detail-colorful:checked ~ .detail-image-stage .fourer-detail-img-colorful,
+#fourer-detail-blue:checked ~ .detail-image-stage .fourer-detail-img-blue,
+#fourer-detail-yellow:checked ~ .detail-image-stage .fourer-detail-img-yellow,
+#fourer-detail-green:checked ~ .detail-image-stage .fourer-detail-img-green,
+#fourer-detail-pink:checked ~ .detail-image-stage .fourer-detail-img-pink {
     display: block;
 }
 
@@ -1040,12 +1086,6 @@ body:has(.product-layout) .hero {
 
 .family-detail-breadcrumb {
     margin-top: 4rem;
-}
-
-.product-detail-info h1 {
-    margin-bottom: 1rem;
-    font-size: clamp(2rem, 4vw, 2.8rem);
-    line-height: 1.15;
 }
 
 .product-detail-info h2 {
