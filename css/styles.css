@@ -1,9 +1,18 @@
+/* =========================================================
+   SockMate – styles.css
+   Aufbau: Mobile-first. Erst die Regeln ohne Bedingung
+   (Smartphone), danach die Blöcke @media für breitere
+   Viewports und für Bewegung.
+   ========================================================= */
+
+/* ---- Reset ---- */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* ---- Design-Tokens: alle Variablen an einer Stelle ---- */
 :root {
 
     color-scheme: light dark;
@@ -13,8 +22,22 @@
     --color-background: #f2f2f2;
     --color-surface: #f5f5f5;
     --color-accent: #4EA754;
+    
+
+    /* Radien */
+    --radius-card: 16px;
+    --radius-small: 10px;
+    --radius-pill: 999px;
+
+    /* Abstände */
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1.5rem;
+    --space-lg: 3rem;
+    --space-section: 6rem;
 }
 
+/* ---- Grundschrift ---- */
 body {
     font-family: Arial, sans-serif;
     background-color: var(--color-background);
@@ -31,20 +54,61 @@ section {
 header {
     
     background-color: var(--color-surface);
+/* =========================================================
+   Für Screenreader unsichtbar, aber vorhanden
+   ========================================================= */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
 
+/* =========================================================
+   Skip-Link: springt zum Inhalt, sichtbar erst bei Tab
+   ========================================================= */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--space-sm);
+    z-index: 2000;
+    padding: var(--space-sm) var(--space-md);
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    text-decoration: none;
+    border-radius: var(--radius-small);
+}
+
+.skip-link:focus-visible {
+    top: var(--space-sm);
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   Kopfbereich der Seite
+   ========================================================= */
+header {
+    border-block-end: 1px solid var(--color-border);
     position: sticky;
     top: 0;
     z-index: 1000;
-
-    backdrop-filter: blur(10px);
     background-color: rgba(255, 255, 255, 0.9);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(10px);
 }
 
 header .container {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: var(--space-sm) var(--space-md);
     min-height: 80px;
 }
 
@@ -60,6 +124,13 @@ header .container {
     border: none;
     font-size: 2rem;
     cursor: pointer;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
 }
 
 nav a {
@@ -96,7 +167,7 @@ nav ul {
 
 .header-actions {
     display: flex;
-    gap: 1rem;
+    gap: var(--space-sm);
     align-items: center;
 }
 
@@ -150,140 +221,74 @@ nav ul {
 
 .hero-btn:hover {
     opacity: 0.75;
+    color: var(--color-background);
+    padding: var(--space-sm) 1.25rem;
+    border-radius: var(--radius-pill);
 }
 
+/* ---- Gemeinsamer Behälter: Breite und Rand ---- */
 .container {
     max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
+    margin-inline: auto;
+    padding-inline: var(--space-md);
 }
 
-.vorteile-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    padding: 2rem 0;
+/* =========================================================
+   WARENKORB (shopping-cart.html)
+   ========================================================= */
+.cart {
+    padding-block: var(--space-lg) var(--space-section);
 }
 
-.vorteile {
-    padding: 6rem 0;
-    background-color: var(--color-surface);
-}
-
-.vorteile h2 {
-    text-align: center;
-    margin-bottom: 3rem;
+.cart h1 {
     font-size: 2rem;
+    margin-block-end: var(--space-xs);
 }
 
-.vorteil-card {
-    background-color: white;
-    padding: 2rem;
-    border-radius: 16px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    transition: transform 0.3s ease;
-}
-
-.vorteil-card:hover {
-    transform: translateY(-4px);
-}
-
-.products {
-    padding: 6rem 0;
-}
-
-.products-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-}
-
-.product-card {
-    display: flex;
-    flex-direction: column;
-    background-color: white;
-    padding: 1.5rem;
-    border-radius: 16px;
-    border: 1px solid var(--color-border);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.product-card img {
-    width: 100%;
-    border-radius: 12px;
-    margin-bottom: 1rem;
-    height: 220px;
-    object-fit: cover;
-}
-
-.product-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-}
-
-.product-price {
-    font-size: 1.3rem;
-    color: var(--color-primary);
-    margin-top: auto;
-    font-weight: bold;
-}
-
-.product-button {
-    display: inline-block;
-    text-decoration: none;
-    text-align: center;
-    background-color: var(--color-accent);
-    color: #ffffff;
-    padding: 0.9rem 1.5rem;
-    border-radius: 10px;
-    margin-top: 1rem;
-}
-
-.product-button:hover {
-    opacity: 0.75;
-}
-
-.product-button:focus-visible {
-
-    outline: 5px solid red;
-    outline-offset: 5px;
-}
-
-
-.charity {
-    padding: 6rem 0;
-    background-color: var(--color-surface);
-    text-align: center;
-}
-
-.charity h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-}
-
-.charity-text {
-    max-width: 700px;
-    margin: 0 auto 2rem;
+.cart-intro {
     color: var(--color-secondary);
-    font-size: 1.1rem;
+    margin-block-end: var(--space-lg);
 }
 
-.charity-button {
-    display: inline-block;
-    text-decoration: none;
-    background-color: var(--color-accent);
-    color: #ffffff;
-    padding: 1rem 2rem;
-    border-radius: 999px;
+/* ---- Breadcrumbs ---- */
+.breadcrumbs ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-block-end: var(--space-md);
+    font-size: 0.9rem;
 }
 
-.charity-button:hover {
-    opacity: 0.75;
+.breadcrumbs li + li::before {
+    content: "/";
+    margin-inline-end: var(--space-xs);
+    color: var(--color-secondary);
 }
 
-.charity-button:focus-visible {
+.breadcrumbs a {
+    font-weight: normal;
+}
 
-    outline: 3px solid #ff6b35;
+/* ---- Smartphone: eine Spalte ---- */
+.cart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: start;
+}
+
+/* min-width: 0 erlaubt der Grid-Spalte, schmaler als die Tabelle zu werden */
+.cart-form {
+    min-width: 0;
+}
+
+.cart-table-wrapper {
+    overflow-x: auto;
+}
+
+.cart-table-wrapper:focus-visible {
+    outline: 3px solid var(--color-focus);
     outline-offset: 3px;
 }
 
@@ -291,17 +296,289 @@ footer {
     background-color: var(--color-primary);
     padding: 5rem 0 2rem;
     color: white;
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cart-table caption {
+    text-align: start;
+    padding-block: var(--space-md) var(--space-sm);
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.cart-table th,
+.cart-table td {
+    padding: var(--space-sm);
+    text-align: start;
+    border-block-end: 1px solid var(--color-border);
+}
+
+.cart-table thead th {
+    font-size: 0.9rem;
+    color: var(--color-secondary);
+}
+
+/* Zeilenkopf (Produkt) nicht fett wie ein normales th */
+.cart-table tbody th {
+    font-weight: normal;
+}
+
+/* =========================================================
+   Bild, Name und Farbe eines Produkts
+   WICHTIG: object-fit contain zeigt das ganze Bild,
+   cover würde es beschneiden.
+   ========================================================= */
+.cart-product {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.cart-product img {
+    width: 88px;
+    height: auto;
+    max-height: 88px;
+    object-fit: contain;
+    border-radius: var(--radius-small);
+    background-color: var(--color-surface);
+    flex-shrink: 0;
+}
+
+.cart-product-name {
+    display: block;
+    font-weight: bold;
+}
+
+.cart-product-variant {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--color-secondary);
+}
+
+/* ---- Mengenfeld ---- */
+.cart-table input[type="number"] {
+    width: 4.5rem;
+    padding: var(--space-xs);
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-small);
+    font-size: 1rem;
+}
+
+.cart-table input[type="number"]:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.cart-sum {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.cart-table tfoot th,
+.cart-table tfoot td {
+    border-block-end: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.cart-table tfoot th {
+    text-align: end;
+}
+
+/* ---- Buttons unter der Tabelle ---- */
+.cart-actions {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    text-align: center;
+    gap: var(--space-sm);
+    margin-block-start: var(--space-md);
+}
+
+.cart-link {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.cart-link:hover {
+    text-decoration: underline;
+}
+
+.cart-update-button,
+.voucher-form button {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-small);
+    padding: 0.7rem 1.25rem;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.cart-update-button:hover,
+.voucher-form button:hover {
+    background-color: var(--color-surface);
+}
+
+.cart-update-button:focus-visible,
+.voucher-form button:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   Zusammenfassung
+   ========================================================= */
+.cart-summary {
+    background-color: var(--color-surface);
+    padding: var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+.cart-summary h2 {
+    font-size: 1.4rem;
+    margin-block-end: var(--space-md);
+}
+
+.summary-list > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    padding-block: var(--space-xs);
+    color: var(--color-secondary);
+}
+
+.summary-list dd {
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+.summary-total {
+    margin-block-start: var(--space-xs);
+    padding-block-start: var(--space-sm);
+    border-block-start: 1px solid var(--color-border);
+    font-size: 1.2rem;
+}
+
+.summary-tax {
+    font-size: 0.85rem;
+    color: var(--color-secondary);
+    margin-block-start: var(--space-xs);
+}
+
+/* ---- Gutschein-Formular ---- */
+.voucher-form {
+    margin-block-start: var(--space-md);
+}
+
+.voucher-form label {
+    display: block;
+    font-size: 0.9rem;
+    margin-block-end: var(--space-xs);
+    color: var(--color-secondary);
+}
+
+.voucher-row {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.voucher-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.7rem;
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-small);
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.voucher-row input:user-invalid {
+    border-color: var(--color-error);
+}
+
+.voucher-row input:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+/* ---- Zur Kasse ---- */
+.checkout-button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background-color: var(--color-accent);
+    color: var(--color-background);
+    padding: 1rem 2rem;
+    border-radius: var(--radius-pill);
+    margin-block-start: var(--space-md);
+}
+
+.checkout-button:hover {
+    background-color: var(--color-accent-hover);
+}
+
+.checkout-button:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+/* ---- Aufklappbare Kästen ---- */
+.cart-summary details {
+    margin-block-start: var(--space-md);
+    border-block-start: 1px solid var(--color-border);
+    padding-block-start: var(--space-sm);
+}
+
+.cart-summary summary {
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.cart-summary details p {
+    margin-block-start: var(--space-xs);
+    font-size: 0.9rem;
+    color: var(--color-secondary);
+}
+
+/* =========================================================
+   Fußbereich
+   ========================================================= */
+footer {
+    background-color: var(--color-surface);
+    padding-block: var(--space-lg);
+    border-block-start: 1px solid var(--color-border);
 }
 
 .footer-grid {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
     gap: 4rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+}
+
+.footer-brand h2 {
+    font-size: 1.4rem;
+    margin-block-end: var(--space-xs);
+}
+
+.footer-brand p {
+    color: var(--color-secondary);
+}
+
+.footer-links h3 {
+    margin-block-end: var(--space-xs);
 }
 
 .footer-links ul {
     list-style: none;
-    padding: 0;
 }
 
 .footer-links a {
@@ -317,10 +594,11 @@ footer {
 .footer-links h3 {
     margin-bottom: 1rem;
     color: white;
+    color: var(--color-accent);
 }
 
 .footer-links li {
-    margin-bottom: 0.75rem;
+    margin-block-end: var(--space-xs);
 }
 
 .footer-bottom {
@@ -331,9 +609,17 @@ footer {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 1rem;
+    padding-block-start: var(--space-md);
+    margin-block-start: var(--space-md);
+    border-block-start: 1px solid var(--color-border);
+    font-size: 0.9rem;
+    color: var(--color-secondary);
 }
 
-.footer a:focus-visible {
+/* =========================================================
+   Ab 48rem (768 px): breitere Viewports
+   ========================================================= */
+@media (width >= 48rem) {
 
     outline: 3px solid #ff6b35;
     outline-offset: 3px;
@@ -571,8 +857,7 @@ form textarea:focus-visible {
         grid-template-columns: 1fr;
     }
     .footer-grid {
-
-        grid-template-columns: 1fr;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
     }
 
 }
@@ -622,3 +907,47 @@ form textarea:focus-visible {
         0% { opacity: 0; transform: translateY(30px);}
         100% {opacity: 1; transform: translateY(0);}
     }
+    .cart-actions {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        text-align: start;
+    }
+}
+
+/* =========================================================
+   Ab 64rem (1024 px): zwei Spalten im Warenkorb
+   ========================================================= */
+@media (width >= 64rem) {
+
+    .cart h1 {
+        font-size: 2.5rem;
+    }
+
+    .cart-layout {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .cart-summary {
+        padding: var(--space-md) var(--space-md) var(--space-lg);
+        position: sticky;
+        top: 110px;
+    }
+
+    .cart-product img {
+        width: 96px;
+        max-height: 96px;
+    }
+}
+
+/* =========================================================
+   Bewegung reduzieren, wenn das System es wünscht
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none;
+        animation: none;
+    }
+}
+}
