@@ -4,33 +4,37 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>SockMate</title>
+        <title>Sockmate</title>
 
         <link rel="stylesheet" href="../css/styles.css">
     </head>
 
     <body>
 
+        
+
         <header>
 
-           <div class="container">
+            <div class="container">
 
                 <a class="logo" href="index.html">
 
                     <img
-                        src="../materials/Logo_lang.png"
+                        src="..\materials\Logo_lang.png"
                         alt="SockMate Logo">
 
                 </a>
 
-                <button class="menu-toggle" aria-label="Menü öffnen">
+                <input type="checkbox" id = "nav-toggle" class = "nav-checkbox">
+                <label for = "nav-toggle" class="menu-toggle" aria-label="Menü öffnen">
                     ☰
-                </button>
+                </label>
+                    
 
                 <nav aria-label="Hauptnavigation">
                     <ul>
                         <li><a href="products.html">Produkte</a></li>
-                        <li><a href="donation.html">Spenden</a></li>
+                        <li><a href="spendenprojekte.html">Spenden</a></li>
                         <li><a href="newsletter.html">Newsletter</a></li>
                         <li><a href="about.html">Über uns</a></li>
                         <li><a href="contact.html">Kontakt</a></li>
@@ -183,7 +187,7 @@
          
         </main>
 
-        <footer>
+        <footer aria-label="Seitenfuß">
             <div class="container">
                 <div class="footer-grid">
                     <section class="footer-brand">
@@ -222,10 +226,9 @@
                 </div>
                     
                 <p class="footer-bottom">
-                    &copy; 2026 Sockmate. <br>Clips für den guten Zweck.</p>
+                    &copy; 2026 SockMate. <br>Clips für den guten Zweck.</p>
 
             </div>
-  
 
         </footer>
 
