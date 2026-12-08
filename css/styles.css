@@ -761,7 +761,29 @@ body:has(.product-layout) .hero {
 
 .fourer-detail-product-image {
     display: block;
+}
 
+#detail-black:checked ~ .detail-image-stage .detail-img-black,
+#detail-white:checked ~ .detail-image-stage .detail-img-white,
+#detail-blue:checked ~ .detail-image-stage .detail-img-blue,
+#detail-pink:checked ~ .detail-image-stage .detail-img-pink,
+#detail-yellow:checked ~ .detail-image-stage .detail-img-yellow,
+#detail-green:checked ~ .detail-image-stage .detail-img-green,
+#family-detail-black:checked ~ .detail-image-stage .family-detail-img-black,
+#family-detail-white:checked ~ .detail-image-stage .family-detail-img-white,
+#family-detail-colorful:checked ~ .detail-image-stage .family-detail-img-colorful,
+#family-detail-blue:checked ~ .detail-image-stage .family-detail-img-blue,
+#family-detail-yellow:checked ~ .detail-image-stage .family-detail-img-yellow,
+#family-detail-green:checked ~ .detail-image-stage .family-detail-img-green,
+#family-detail-pink:checked ~ .detail-image-stage .family-detail-img-pink,
+#fourer-detail-black:checked ~ .detail-image-stage .fourer-detail-img-black,
+#fourer-detail-white:checked ~ .detail-image-stage .fourer-detail-img-white,
+#fourer-detail-colorful:checked ~ .detail-image-stage .fourer-detail-img-colorful,
+#fourer-detail-blue:checked ~ .detail-image-stage .fourer-detail-img-blue,
+#fourer-detail-yellow:checked ~ .detail-image-stage .fourer-detail-img-yellow,
+#fourer-detail-green:checked ~ .detail-image-stage .fourer-detail-img-green,
+#fourer-detail-pink:checked ~ .detail-image-stage .fourer-detail-img-pink {
+    display: block;
 }
 
 .product-detail-info {
