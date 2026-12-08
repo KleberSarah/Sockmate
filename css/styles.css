@@ -700,6 +700,12 @@ body:has(.product-layout) .hero {
     color: var(--color-accent);
 }
 
+.product-detail-breadcrumb .breadcrumb-back-button {
+    margin: 0 1rem 0 0;
+    color: white;
+    text-decoration: none;
+}
+
 .product-detail-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
