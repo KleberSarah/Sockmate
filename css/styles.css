@@ -2070,17 +2070,17 @@ form textarea:focus-visible {
         font-size: 2.5rem;
     }   
 
- .cart-layout {
+    .cart-layout {
         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     }
 
- .cart-summary {
+    .cart-summary {
         padding: var(--space-md) var(--space-md) var(--space-lg);
         position: sticky;
         top: 110px;
     }
 
- .cart-product img {
+    .cart-product img {
         width: 96px;
         max-height: 96px;
     }
