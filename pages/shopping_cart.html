@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="de">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sockmate</title>
+    
+        <link rel="stylesheet" href="../css/styles.css">
+    </head>
+
+    <body>
+
+       
+
+        <header>
+
+            <div class="container">
+
+                <a class="logo" href="index.html">
+                    <img
+                        src="..\materials\Logo_lang.png"
+                        alt="SockMate Logo">
+                </a>
+
+                <input type="checkbox" id = "nav-toggle" class = "nav-checkbox">
+                <label for = "nav-toggle" class="menu-toggle" aria-label="Menü öffnen">
+                    ☰
+                </label>
+
+                <nav aria-label="Hauptnavigation">
+                    <ul>
+                        <li><a href="products.html">Produkte</a></li>
+                        <li><a href="donation.html">Spenden</a></li>
+                        <li><a href="newsletter.html">Newsletter</a></li>
+                        <li><a href="about.html">Über uns</a></li>
+                        <li><a href="contact.html">Kontakt</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <a href="shopping-cart.html" aria-current="page">Warenkorb</a>
+                    <a href="login.html">Anmelden</a>
+                </div>
+            </div>
+
+        </header>
+
+        <main id="inhalt">
+
+            <section class="cart">
+                <div class="container">
+
+                    <nav aria-label="Breadcrumbs" class="breadcrumbs">
+                        <ol>
+                            <li><a href="index.html">Startseite</a></li>
+                            <li><a href="shopping-cart.html" aria-current="page">Warenkorb</a></li>
+                        </ol>
+                    </nav>
+
+                    <h2>Ihr Warenkorb</h2>
+                    <p class="cart-intro">Sie haben 3 Produkte in Ihrem Warenkorb.</p>
+
+                    <div class="cart-layout">
+
+                        <!-- Linke Spalte: Tabelle mit den Produkten -->
+                        <form class="cart-form" action="shopping-cart.html" method="get">
+
+                            <div class="cart-table-wrapper" tabindex="0" role="region" aria-labelledby="cart-caption">
+                                <table class="cart-table">
+                                    <caption id="cart-caption">Produkte im Warenkorb</caption>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Produkt</th>
+                                            <th scope="col">Einzelpreis</th>
+                                            <th scope="col">Menge</th>
+                                            <th scope="col">Summe</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row">
+                                                <div class="cart-product">
+                                                    <img src="../materials/Einzel-Set%20weiss.png" alt="Weißer Sockenclip" width="400" height="400">
+                                                    <div>
+                                                        <span class="cart-product-name">Sockenclip Einzel-Set</span>
+                                                        <span class="cart-product-variant">Farbe: Weiß</span>
+                                                    </div>
+                                                </div>
+                                            </th>
+                                            <td>2,99 €</td>
+                                            <td>
+                                                <label for="menge-einzel-weiss" class="visually-hidden">Menge Sockenclip Einzel-Set weiß</label>
+                                                <input type="number" id="menge-einzel-weiss" name="menge-einzel-weiss" value="1" min="1" max="10">
+                                            </td>
+                                            <td class="cart-sum">2,99 €</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">
+                                                <div class="cart-product">
+                                                    <img src="../materials/Familien-Set%20schwarz.png" alt="Schwarzes Familien-Set Sockenclips" width="400" height="400">
+                                                    <div>
+                                                        <span class="cart-product-name">Sockenclips Familien-Set</span>
+                                                        <span class="cart-product-variant">Farbe: Schwarz</span>
+                                                    </div>
+                                                </div>
+                                            </th>
+                                            <td>12,99 €</td>
+                                            <td>
+                                                <label for="menge-familie-schwarz" class="visually-hidden">Menge Sockenclips Familien-Set schwarz</label>
+                                                <input type="number" id="menge-familie-schwarz" name="menge-familie-schwarz" value="1" min="1" max="10">
+                                            </td>
+                                            <td class="cart-sum">12,99 €</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">
+                                                <div class="cart-product">
+                                                    <img src="../materials/4er-Set%20bunt.png" alt="Bunte Sockenclips im 4er-Set" width="400" height="400">
+                                                    <div>
+                                                        <span class="cart-product-name">Sockenclips 4er-Set</span>
+                                                        <span class="cart-product-variant">Farbe: Bunt</span>
+                                                    </div>
+                                                </div>
+                                            </th>
+                                            <td>9,99 €</td>
+                                            <td>
+                                                <label for="menge-4er-bunt" class="visually-hidden">Menge Sockenclips 4er-Set bunt</label>
+                                                <input type="number" id="menge-4er-bunt" name="menge-4er-bunt" value="1" min="1" max="10">
+                                            </td>
+                                            <td class="cart-sum">9,99 €</td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <th scope="row" colspan="3">Zwischensumme</th>
+                                            <td class="cart-sum">25,97 €</td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+
+                            <div class="cart-actions">
+                                <a href="products.html" class="cart-link">Weiter einkaufen</a>
+                                <button type="submit" class="cart-update-button">Warenkorb aktualisieren</button>
+                            </div>
+
+                        </form>
+
+                        <!-- Rechte Spalte: Zusammenfassung der Bestellung -->
+                        <section class="cart-summary" aria-labelledby="summary-title">
+                            <h2 id="summary-title">Zusammenfassung</h2>
+
+                            <dl class="summary-list">
+                                <div>
+                                    <dt>Zwischensumme</dt>
+                                    <dd>25,97 €</dd>
+                                </div>
+                                <div>
+                                    <dt>Versand</dt>
+                                    <dd>kostenlos</dd>
+                                </div>
+                                <div class="summary-total">
+                                    <dt>Gesamtsumme</dt>
+                                    <dd>25,97 €</dd>
+                                </div>
+                            </dl>
+                            <p class="summary-tax">inkl. 19 % MwSt. (4,15 €)</p>
+
+                            <form class="voucher-form" action="shopping-cart.html" method="get">
+                                <label for="gutschein">Gutscheincode</label>
+                                <div class="voucher-row">
+                                    <input type="text" id="gutschein" name="gutschein" required>
+                                    <button type="submit">Einlösen</button>
+                                </div>
+                            </form>
+
+                            <a href="checkout.html" class="checkout-button">Zur Kasse</a>
+
+                            <details name="cart-info">
+                                <summary>Versand &amp; Lieferung</summary>
+                                <p>Wir liefern innerhalb von 2–4 Werktagen. Ab 20 € ist der Versand kostenlos.</p>
+                            </details>
+                            <details name="cart-info">
+                                <summary>Rückgabe</summary>
+                                <p>Sie können Ihre Bestellung innerhalb von 30 Tagen zurückgeben.</p>
+                            </details>
+                        </section>
+
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer aria-label="Seitenfuß">
+            <div class="container">
+                <div class="footer-grid">
+                    <section class="footer-brand">
+                        <h2>SockMate</h2>
+                        <p>Nachhaltige Sockenclips mit sozialem Mehrwert. Mit jedem Kauf unterstützen Sie ausgewählte Spendenprojekte.</p>
+                    </section>
+                    <section class="footer-links">
+                        <h3>Shop</h3>
+                        <ul>
+                            <li><a href="products.html">Produkte</a></li>
+                            <li><a href="donation.html">Spenden</a></li>
+                        </ul>
+                    </section>
+                    <section class="footer-links">
+                        <h3>Unternehmen</h3>
+                        <ul>
+                            <li><a href="about.html">Über uns</a></li>
+                            <li><a href="mission.html">Unsere Mission</a></li>
+                        </ul>
+                    </section>
+                    <section class="footer-links">
+                        <h3>Service</h3>
+                        <ul>
+                            <li><a href="contact.html">Kontakt</a></li>
+                            <li><a href="faq.html">FAQ</a></li>
+                        </ul>
+                    </section>
+                    <section class="footer-links">
+                        <h3>Rechtliches</h3>
+                        <ul>
+                            <li><a href="privacy.html">Datenschutz</a></li>
+                            <li><a href="terms.html">AGB</a></li>
+                            <li><a href="imprint.html">Impressum</a></li>
+                        </ul>
+                    </section>
+                </div>
+                    
+                <p class="footer-bottom">
+                    &copy; 2026 SockMate. <br>Clips für den guten Zweck.</p>
+
+            </div>
+
+        </footer>
+
+    </body>
+
+
+</html>
