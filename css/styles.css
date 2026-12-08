@@ -390,138 +390,6 @@ footer {
 }
 
 
-.contact-info {
-    text-align: left;
-    margin-top: 2rem;
-    margin-bottom: 2rem;
-    width: 80%;
-}
-
-.contact-info h2 {
-    margin-bottom: 0.5rem;
-    font-size: 2rem;
-    text-align: left;
-}
-
-.contact-info p {
-    line-height: 1.6;
-}
-
-form h3 {
-    margin-bottom: 1.5rem;
-}
-
-.contact-section input[type=text],
-.contact-section input[type=email],
-.contact-section select,
-.contact-section textarea {
-    width: 80%;
-    display: block;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    box-sizing: border-box;
-    margin-top: 6px;
-    margin-bottom: 16px;
-    resize: vertical;
-    font-family: inherit;
-}
-
-form input:focus-visible,
-form textarea:focus-visible {
-     outline: 3px solid #ff6b35;
-    outline-offset: 3px;
-}
-
-.contact-section button {
-    background-color: var(--color-accent);
-    color: #ffffff;
-    padding: 0.9rem 1.5rem;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: bold;
-    margin-bottom: 3rem;
-}
-
-
-.contact-section button:hover {
-    opacity: 0.75;
-}
-
-.contact-section button:focus-visible {
-    outline: 3px solid #ff6b35;
-    outline-offset: 3px;
-}
-
-
-.impressum {
-    text-align: left;
-    margin-bottom: 2rem;
-    background-color:transparent;
-    color:#000000;
-    border: none;
-}
-
-.impressum h2 {
-    margin-bottom: 0.5rem;
-    margin-top: 2rem;
-    font-size: 2rem;
-    text-align: left;
-}
-
-.impressum h3 {
-    margin-bottom: 2rem;
-    text-align: left;
-}
-
-.impressum p {
-    margin-bottom: 1rem;
-    line-height: 1.6;
-
-}
-
-.impressum address {
-    margin-bottom: 1rem;
-    line-height: 1.6;
-
-}
-
-.about-section h2 {
-    margin-bottom: 2rem;
-    margin-top: 2rem;
-    font-size: 2rem;
-    text-align: left;
-}
-
-.about-section h3 {
-    margin-bottom: 0.5rem;
-    margin-top: 2rem;
-    font-size: 1.5rem;
-    text-align: left;
-}
-.about-section p {
-    margin-bottom: 1rem;
-    line-height: 1.6;
-
-}
-
-.about-section {
-    margin-bottom: 3rem;
-    line-height: 1.6;
-
-}
-
-.about-image {
-    width: 500px;
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin-left: 0rem;
-    border-radius: 10px;
-}
-
-
 @media (max-width:768px){
 
     header .container{
@@ -575,50 +443,170 @@ form textarea:focus-visible {
         grid-template-columns: 1fr;
     }
 
+}/* Spendenprojekte Seite Layout */
+/* Einführungsbereich mit Überschrift und Text */
+.spendenprojekte {
+    padding: 4rem 0;
+    text-align: center;
+    background-color: var(--color-surface);
 }
 
-.sock-animation{
-        font-size: 3.5rem;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 2rem;
-        margin-bottom: 1rem;
+/* Hauptüberschrift der Spendenprojekt-Seite */
+.spendenprojekte h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Einleitungstext unter der Überschrift */
+.spendenprojekte p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--color-secondary);
+    font-size: 1.1rem;
+}
+
+/* Bereich mit allen Spendenprojekten */
+.donation-projects {
+    padding: 4rem 0;
+}
+
+/* Liste bzw. Stapel der einzelnen Spendenprojekte */
+.donation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Eine einzelne Spendenprojekt-Karte */
+.donation-card {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Leichter Effekt, wenn man mit der Maus über eine Karte fährt */
+.donation-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Überschrift eines einzelnen Projekts */
+.donation-card h3 {
+    margin-bottom: 1.5rem;
+}
+
+.donation-content {
+    display: flex; 
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.donation-image {
+    width: 300px;
+    max-width: 100%;
+    height: auto; 
+    display: block;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.donation-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+/* Button-ähnlicher Link für "Mehr lesen" */
+.read-more-btn {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--color-accent);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: opacity 0.3s ease;
+}
+
+/* Effekt beim Überfahren des Links */
+.read-more-btn:hover {
+    opacity: 0.75;
+}
+
+/* Tastaturfokus für den Link, wichtig für Barrierefreiheit */
+.read-more-btn:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Bereich zum Vorschlagen eines neuen Projekts */
+.project-suggestion {
+    background-color: var(--color-surface);
+    padding: 3rem;
+    border-radius: 16px;
+    margin-top: 3rem;
+    text-align: center;
+}
+
+/* Überschrift im Vorschlagsbereich */
+.project-suggestion h3 {
+    margin-bottom: 1rem;
+}
+
+/* Textabsätze im Vorschlagsbereich */
+.project-suggestion p {
+    max-width: 700px;
+    margin: 0 auto 1rem;
+    color: var(--color-secondary);
+}
+
+/* Button zum Öffnen der Kontaktseite */
+.project-suggestion-button {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.9rem 1.5rem;
+    background-color: var(--color-accent);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 999px;
+    font-weight: bold;
+    transition: opacity 0.3s ease;
+}
+
+/* Effekt beim Überfahren des Buttons */
+.project-suggestion-button:hover {
+    opacity: 0.75;
+}
+
+/* Tastaturfokus für den Button */
+.project-suggestion-button:focus-visible {
+    outline: 3px solid #ff6b35;
+    outline-offset: 3px;
+}
+
+/* Responsive Anpassung für kleine Bildschirme */
+@media (max-width: 768px) {
+
+    .donation-content {
+        flex-direction: column;
+    }
+    /* Bilder werden auf Handys kleiner dargestellt */
+    .donation-image {
+        width: 100%;
     }
 
-    .left-sock{
-        display: inline-block;
-        animation: snapLeft 2.5s ease-in-out infinite alternate;
+    /* Karten erhalten weniger Innenabstand */
+    .donation-card {
+        padding: 1.5rem;
     }
 
-    .right-sock{
-        display: inline-block;
-        transform: scaleX(-1);
-        animation: snapRight 2.5s ease-in-out infinite alternate;
+    /* Der Vorschlagsbereich wird kompakter */
+    .project-suggestion {
+        padding: 2rem;
     }
-
-    .clip-spark{
-        font-size: 1.8rem;
-        opacity: 0;
-        animation: sparkPop 2.5s ease-in-out infinite alternate;
-    }
-
-    @keyframes snapLeft{
-        0%, 20% {transform: translateX(-25px) rotate(-15deg);}
-        80%, 100% {transform: translateX(15px) rotate(0deg);}
-    }
-    
-    @keyframes snapRight{
-        0%, 20% {transform: scale(-1) translateX(-25px) rotate(-15deg);}
-        80%, 100% {transform: scale(-1) translateX(15px) rotate(0deg);}
-    }
-
-    @keyframes sparkPop {
-        0%, 65% {opacity: 0; transform: scale(0.5);}
-        85%, 100% {opacity: 1; transform: scale(1.3);}
-    }
-
-    @keyframes fadeInUp{
-        0% { opacity: 0; transform: translateY(30px);}
-        100% {opacity: 1; transform: translateY(0);}
-    }
+}
