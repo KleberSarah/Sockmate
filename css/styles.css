@@ -22,6 +22,17 @@
  --color-error: #d93025;
  --color-focus: #111111;
 
+ --color-card: #ffffff;
+ --color-image-bg: #f1f2f7;
+ --color-highlight: #edf6ff;
+ --color-feature-bg: #e9f0ff;
+ --color-hero-from: #f2f5fc;
+ --color-hero-to: #ffffff;
+ --color-header: rgba(255, 255, 255, 0.9);
+ --color-footer: #164E21;
+ --color-on-accent: #ffffff;
+ --color-on-primary: #ffffff;
+
  --radius-card: 16px;
  --radius-small: 10px;
  --radius-pill: 999px;
@@ -93,7 +104,7 @@ header {
 
 
  backdrop-filter: blur(10px);
- background-color: rgba(255, 255, 255, 0.9);
+ background-color: var(--color-header);
  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
@@ -138,7 +149,7 @@ nav a::after {
  width: 0;
  height: 2px;
  background-color: var(--color-accent);
- transition: with 0.3s ease;
+ transition: width 0.3s ease;
 }
 
 
@@ -174,7 +185,7 @@ nav ul {
 
 .header-actions a:last-child {
  background-color: var(--color-primary);
- color: #ffffff;
+ color: var(--color-on-primary);
  padding: 0.75rem 1.25rem;
  border-radius: 999px;
 }
@@ -197,7 +208,7 @@ nav ul {
 
 }
 
-#dkfjskdfjsdkfjdskjfdsjfdsklfjdslkfjdslfjdsfjdsklfjsdklfjdskljf
+/*dkfjskdfjsdkfjdskjfdsjfdsklfjdslkfjdslfjdsfjdsklfjsdklfjdskljf*/
 .hero h2 {
     font-size: 4rem;
     margin-bottom: 1rem;
@@ -216,7 +227,7 @@ nav ul {
 .hero-btn {
  display: inline-block;
  background-color: var(--color-accent);
- color: #ffffff;
+ color: var(--color-on-accent);
  padding: 1rem 2rem;
  text-decoration: none;
  margin-top: 2rem;
@@ -263,7 +274,7 @@ nav ul {
 
 
 .vorteil-card {
- background-color: white;
+ background-color: var(--color-card);
  padding: 2rem;
  border-radius: 16px;
  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
@@ -294,7 +305,7 @@ nav ul {
 .product-card {
  display: flex;
  flex-direction: column;
- background-color: white;
+ background-color: var(--color-card);
  padding: 1.5rem;
  border-radius: 16px;
  border: 1px solid var(--color-border);
@@ -309,7 +320,7 @@ nav ul {
  height: 260px;
  object-fit: contain;
  object-position: center;
- background-color: #ffffff;
+ background-color: var(--color-image-bg);
 }
 
 
@@ -332,7 +343,7 @@ nav ul {
  text-decoration: none;
  text-align: center;
  background-color: var(--color-accent);
- color: #ffffff;
+ color: var(--color-on-accent);
  padding: 0.9rem 1.5rem;
  border-radius: 10px;
  margin-top: 1rem;
@@ -377,7 +388,7 @@ nav ul {
  display: inline-block;
  text-decoration: none;
  background-color: var(--color-accent);
- color: #ffffff;
+ color: var(--color-on-accent);
  padding: 1rem 2rem;
  border-radius: 999px;
 }
@@ -397,7 +408,7 @@ nav ul {
 
 
 footer {
- background-color: var(--color-primary);
+ background-color: var(--color-footer);
  padding: 5rem 0 2rem;
  color: white;
 }
@@ -457,65 +468,7 @@ footer {
  outline-offset: 3px;
 }
 
-
-@media (prefers-color-scheme: dark){
-
-
- :root{
- --color-primary:#E8F5E9;
- --color-background: #0F1512;
- --color-surface:#18221D; 
- --color-secondary: #18221D;
- --color-accent: #52B788;
- }
-
-
- header{
- background-color: var(--color-surface);
- }
-
-
- nav a,
- .header-actions a{
- color: var(--color-primary);
- }
-
-
- .vorteil-card, 
- .product-card{
- background-color: var(--color-surface);
- color: var(--color-primary);
  
- }
-
-
- .hero-btn,
- .product-button,
- .charity-button,
- .header-actions a:last-child{
- color: #0F1512;
- font-weight: bold;
- }
-
-
- p, h1, h2, h3, .charity-text{
- color: var(--color-primary);
- }
-
-
- body {
- background-color: var(--color-background);
- color: var(--color-primary);
- }
-
-
- footer{
- background-color: #090D0B;
- color: var(--color-primary);
- }
-}
-
-
 @media (max-width:768px){
 
 
@@ -618,7 +571,7 @@ footer {
 
 /* Eine einzelne Spendenprojekt-Karte */
 .donation-card {
-    background-color: #ffffff;
+    background-color: var(--color-card);
     padding: 2rem;
     border-radius: 16px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
@@ -665,7 +618,7 @@ footer {
     display: inline-block;
     padding: 0.75rem 1.25rem;
     background-color: var(--color-accent);
-    color: #ffffff;
+    color: var(--color-on-accent);
     text-decoration: none;
     border-radius: 10px;
     font-weight: bold;
@@ -710,7 +663,7 @@ footer {
     margin-top: 1rem;
     padding: 0.9rem 1.5rem;
     background-color: var(--color-accent);
-    color: #ffffff;
+    color: var(--color-on-accent);
     text-decoration: none;
     border-radius: 999px;
     font-weight: bold;
@@ -748,7 +701,7 @@ body:has(.product-layout) .hero {
     min-height: 0;
     display: block;
     padding: 4rem 0;
-    background: linear-gradient(110deg, #f2f5fc, #ffffff);
+    background: linear-gradient(110deg, var(--color-hero-from), var(--color-hero-to));
     text-align: left;
 }
 
@@ -792,7 +745,7 @@ body:has(.product-layout) .hero {
     padding: 1.5rem;
     border: 1px solid var(--color-border);
     border-radius: 18px;
-    background: white;
+    background: var(--color-card);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
 }
 
@@ -841,7 +794,7 @@ body:has(.product-layout) .hero {
     border: 0;
     border-radius: 10px;
     background-color: var(--color-accent);
-    color: #ffffff;
+    color: var(--color-on-accent);
     font: inherit;
     font-size: 0.85rem;
     font-weight: bold;
@@ -862,7 +815,7 @@ body:has(.product-layout) .hero {
     overflow: hidden;
     border: 1px solid var(--color-border);
     border-radius: 18px;
-    background: white;
+    background: var(--color-card);
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
@@ -914,7 +867,7 @@ body:has(.product-layout) .hero {
     align-items: center;
     justify-content: center;
     padding: 1rem;
-    background: #f1f2f7;
+    background: var(--color-image-bg);
 }
 
 .other-color-swatches {
@@ -1029,7 +982,7 @@ body:has(.product-layout) .hero {
     padding: 0.8rem;
     border-radius: 50px;
     background: var(--color-primary);
-    color: white;
+    color: var(--color-on-primary);
     font-weight: bold;
     text-align: center;
     transition: background 0.3s;
@@ -1091,7 +1044,7 @@ body:has(.product-layout) .hero {
 
 .product-detail-breadcrumb .breadcrumb-back-button {
     margin: 0 1rem 0 0;
-    color: white;
+    color: var(--color-on-primary);
     text-decoration: none;
 }
 
@@ -1107,7 +1060,7 @@ body:has(.product-layout) .hero {
     min-width: 0;
     border: 1px solid var(--color-border);
     border-radius: 18px;
-    background: white;
+    background: var(--color-card);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
 }
 
@@ -1148,7 +1101,7 @@ body:has(.product-layout) .hero {
 
 .detail-color-radio:checked + .detail-color-option {
     border-color: var(--color-accent);
-    background: #edf6ff;
+    background: var(--color-highlight);
     font-weight: bold;
 }
 
@@ -1166,7 +1119,7 @@ body:has(.product-layout) .hero {
     align-self: flex-start;
     margin-top: 0.5rem;
     border-radius: 12px;
-    background: #f1f2f7;
+    background: var(--color-image-bg);
 }
 
 .detail-product-image {
@@ -1235,7 +1188,7 @@ body:has(.product-layout) .hero {
     padding: 0.8rem 1.3rem;
     border-radius: 50px;
     background: var(--color-primary);
-    color: white;
+    color: var(--color-on-primary);
     font-weight: bold;
 }
 
@@ -1257,7 +1210,7 @@ body:has(.product-layout) .hero {
 
 .add-to-cart-button:hover {
     background: var(--color-accent);
-    color: white;
+    color: var(--color-on-accent);
 }
 
 .features {
@@ -1271,7 +1224,7 @@ body:has(.product-layout) .hero {
     gap: 1.5rem;
     padding: 2.5rem;
     border-radius: 25px;
-    background: #e9f0ff;
+    background: var(--color-feature-bg);
 }
 
 .features-heading h2 {
@@ -1287,7 +1240,7 @@ body:has(.product-layout) .hero {
 
 .feature-card {
     padding: 1rem;
-    border-left: 1px solid #bdc9df;
+    border-left: 1px solid var(--color-border);
     text-align: center;
 }
 
@@ -1320,55 +1273,6 @@ body:has(.product-layout) .hero {
     max-width: 300px;
 }
 
-@media (prefers-color-scheme: dark){
-
-        :root{
-            --color-primary:#E8F5E9;
-            --color-background: #0F1512;
-            --color-surface:#18221D; 
-            --color-secondary: #18221D;
-            --color-accent: #52B788;
-        }
-
-
-        header{
-            background-color: var(--color-surface);
-        }
-
-        nav a,
-        .header-actions a{
-            color: var(--color-primary);
-        }
-
-        .vorteil-card, 
-        .product-card{
-            background-color: var(--color-surface);
-            color: var(--color-primary);
-            
-        }
-
-        .hero-btn,
-        .product-button,
-        .charity-button,
-        .header-actions a:last-child{
-            color: #0F1512;
-            font-weight: bold;
-        }
-
-        p, h1, h2, h3, .charity-text{
-            color: var(--color-primary);
-        }
-
-        body {
-            background-color: var(--color-background);
-            color: var(--color-primary);
-        }
-
-        footer{
-            background-color: #090D0B;
-            color: var(--color-primary);
-        }
-}
 
 /* Responsive Anpassung für kleine Bildschirme */
 
@@ -1565,6 +1469,8 @@ body:has(.product-layout) .hero {
  border: 1px solid var(--color-secondary);
  border-radius: var(--radius-small);
  font-size: 1rem;
+ background-color: var(--color-card);
+ color: var(--color-primary);
 }
 
 .cart-table input[type="number"]:focus-visible {
@@ -1707,6 +1613,8 @@ body:has(.product-layout) .hero {
  border-radius: var(--radius-small);
  font-size: 1rem;
  font-family: inherit;
+ background-color: var(--color-card);
+ color: var(--color-primary);
 }
 
 .voucher-row input:user-invalid {
@@ -1728,7 +1636,7 @@ body:has(.product-layout) .hero {
  text-align: center;
  text-decoration: none;
  background-color: var(--color-accent);
- color: #ffffff;
+ color: var(--color-on-accent);
  padding: 1rem 2rem;
  border-radius: var(--radius-pill);
  margin-block-start: var(--space-md);
@@ -1829,7 +1737,9 @@ form h3 {
     width: 80%;
     display: block;
     padding: 12px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-card);
+    color: var(--color-primary);
     border-radius: 10px;
     box-sizing: border-box;
     margin-top: 6px;
@@ -1846,7 +1756,7 @@ form textarea:focus-visible {
 
 .contact-section button {
     background-color: var(--color-accent);
-    color: #ffffff;
+    color: var(--color-on-accent);
     padding: 0.9rem 1.5rem;
     border: none;
     border-radius: 10px;
@@ -1870,7 +1780,7 @@ form textarea:focus-visible {
     text-align: left;
     margin-bottom: 2rem;
     background-color:transparent;
-    color:#000000;
+    color:var(--color-primary);
     border: none;
 }
 
@@ -2049,7 +1959,7 @@ form textarea:focus-visible {
     }
 
     .feature-card {
-        border-top: 1px solid #bdc9df;
+        border-top: 1px solid var(--color-border);
         border-left: 0;
     }
 
@@ -2091,3 +2001,25 @@ form textarea:focus-visible {
     }
 }
 
+@media (prefers-color-scheme: dark) {
+    :root{
+        --color-primary: #E8F5E9;
+        --color-secondary: #A9C7B5;
+        --color-background: #0F1512;
+        --color-surface: #18221D;
+        --color-card: #1F2C26;
+        --color-accent: #52B788;
+        --color-accent-hover: #6CC79B;
+        --color-border: #2F4238;
+        --color-focus: #E8F5E9;
+        --color-image-bg: #243229;
+        --color-highlight: #1F3A2B;
+        --color-feature-bg: #18221D;
+        --color-hero-from: #18221D;
+        --color-hero-to: #0F1512;
+        --color-header: rgba(24, 34, 29, 0.9);
+        --color-footer: #090D0B;
+        --color-on-accent: #0F1512;
+        --color-on-primary: #0F1512;
+    }
+}
