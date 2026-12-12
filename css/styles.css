@@ -1789,6 +1789,30 @@ body:has(.product-layout) .hero {
  Reduzierte Bewegung
  ========================================================= */
 
+ /* Ab 1024px */
+@media (min-width: 1024px) {
+
+ .cart .container > h2 {
+  font-size: 2.5rem;
+ }
+
+ .cart-layout {
+  grid-template-columns: minmax(0, 1fr) 20rem;
+ }
+
+ .cart-summary {
+  padding: var(--space-md);
+  position: sticky;
+  top: 110px;
+ }
+
+ .cart-product img {
+  width: 96px;
+  max-height: 96px;
+ }
+
+}
+
 @media (prefers-reduced-motion: reduce) {
 
  .cart *,
@@ -2071,23 +2095,5 @@ form textarea:focus-visible {
         padding: 2rem;
     }
 
-    .cart h2 {
-        font-size: 2.5rem;
-    }   
-
-    .cart-layout {
-        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    }
-
-    .cart-summary {
-        padding: var(--space-md) var(--space-md) var(--space-lg);
-        position: sticky;
-        top: 110px;
-    }
-
-    .cart-product img {
-        width: 96px;
-        max-height: 96px;
-    }
 }
 
