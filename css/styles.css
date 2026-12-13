@@ -45,7 +45,31 @@
 
 }
 
-/* Für Screenreader unsichtbar */
+/* =========================================================
+   BASIS-STYLES
+========================================================= */
+
+body {
+ font-family: Arial, sans-serif;
+ background-color: var(--color-background);
+ color: var(--color-primary);
+ line-height: 1.6;
+}
+
+section {
+ min-height: 200px;
+}
+
+.container {
+ max-width: 1200px;
+ margin: 0 auto;
+ padding: 0 2rem;
+}
+
+/* =========================================================
+   BARRIEREFREIHEIT
+========================================================= */
+
 .visually-hidden {
  position: absolute;
  width: 1px;
@@ -58,7 +82,6 @@
  border: 0;
 }
 
-/* Skip-Link */
 .skip-link {
  position: absolute;
  top: -100%;
@@ -77,20 +100,9 @@
  outline-offset: 3px;
 }
 
-body {
- font-family: Arial, sans-serif;
- background-color: var(--color-background);
- color: var(--color-primary);
- line-height: 1.6;
-
-
-}
-
-
-section {
- 
- min-height: 200px;
-}
+/* =========================================================
+   HEADER & NAVIGATION
+========================================================= */
 
 
 header {
@@ -116,6 +128,14 @@ header .container {
  min-height: 80px;
 }
 
+.header-content {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
 
 .logo img {
  height: 50px;
@@ -132,6 +152,9 @@ header .container {
  cursor: pointer;
 }
 
+.nav-checkbox{
+ display: none;
+}
 
 nav a {
  text-decoration: none;
@@ -165,9 +188,6 @@ nav ul {
 }
 
 
-.nav-checkbox{
- display: none;
-}
 
 
 .header-actions {
@@ -190,6 +210,10 @@ nav ul {
  border-radius: 999px;
 }
 
+/* =========================================================
+   HERO-BEREICH
+========================================================= */
+
 
 .hero {
  min-height: 80vh;
@@ -208,13 +232,11 @@ nav ul {
 
 }
 
-/*dkfjskdfjsdkfjdskjfdsjfdsklfjdslkfjdslfjdsfjdsklfjsdklfjdskljf*/
+
 .hero h2 {
     font-size: 4rem;
     margin-bottom: 1rem;
-
-
- animation: fadeInUp 0.8s ease-out forwards;
+    animation: fadeInUp 0.8s ease-out forwards;
 }
 
 
@@ -240,17 +262,79 @@ nav ul {
 }
 
 
+.hero-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 3rem;
+}
+
+
+.hero-text h2 {
+    margin: 1rem 0;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.05;
+}
+
+.hero-text p {
+    max-width: 500px;
+    margin-bottom: 2rem;
+    color: var(--color-secondary);
+    font-size: 1.2rem;
+}
+
+
 .hero-btn:hover {
  opacity: 0.75;
 }
 
-
-.container {
- max-width: 1200px;
- margin: 0 auto;
- padding: 0 2rem;
+.eyebrow {
+    color: var(--color-accent);
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 1px;
 }
 
+.sock-animation{
+ font-size: 3.5rem;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ gap: 2rem;
+ margin-bottom: 1rem;
+ }
+
+
+ .left-sock{
+ display: inline-block;
+ animation: snapLeft 2.5s ease-in-out infinite alternate;
+ }
+
+
+ .right-sock{
+ display: inline-block;
+ transform: scaleX(-1);
+ animation: snapRight 2.5s ease-in-out infinite alternate;
+ }
+
+
+ .clip-spark{
+ font-size: 1.8rem;
+ opacity: 0;
+ animation: sparkPop 2.5s ease-in-out infinite alternate;
+ }
+
+
+/* =========================================================
+   STARTSEITE
+========================================================= */
+
+/* ---------- Vorteile ---------- */
+
+.vorteile {
+ padding: 2rem 0;
+ background-color: var(--color-surface);
+}
 
 .vorteile-grid {
  display: grid;
@@ -259,19 +343,11 @@ nav ul {
  padding: 2rem 0;
 }
 
-
-.vorteile {
- padding: 2rem 0;
- background-color: var(--color-surface);
-}
-
-
 .vorteile h2 {
  text-align: center;
  margin-bottom: 3rem;
  font-size: 2rem;
 }
-
 
 .vorteil-card {
  background-color: var(--color-card);
@@ -281,11 +357,12 @@ nav ul {
  transition: transform 0.3s ease;
 }
 
-
 .vorteil-card:hover {
  transform: translateY(-4px);
 }
 
+
+/* ---------- Produkte ---------- */
 
 .products {
  padding: 2rem 0;
@@ -362,6 +439,7 @@ nav ul {
  outline-offset: 5px;
 }
 
+/* ---------- Charity ---------- */
 
 .charity {
  padding: 6rem 0;
@@ -407,149 +485,26 @@ nav ul {
 }
 
 
-footer {
- background-color: var(--color-footer);
- padding: 5rem 0 2rem;
- color: white;
+.charity p {
+    margin-bottom: 1.5rem;
+    color: var(--color-secondary);
 }
 
+/* =========================================================
+   SPENDENPROJEKTE
+========================================================= */
 
-.footer-grid {
- display: grid;
- grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
- gap: 4rem;
-}
-
-
-.footer-links ul {
- list-style: none;
- padding: 0;
-}
-
-
-.footer-links a {
- color: #cfcfcf;
- text-decoration: none;
- transition: color 0.3s ease;
-}
-
-
-.footer-links a:hover {
- color: white;
-}
-
-
-.footer-links h3 {
- margin-bottom: 1rem;
- color: white;
-}
-
-
-.footer-links li {
- margin-bottom: 0.75rem;
-}
-
-
-.footer-bottom {
- padding-top: 2rem;
- margin-top: 3rem;
- border-top: 1px solid rgb(255,255,255,0.15);
- display:flex;
- justify-content: space-between;
- flex-wrap: wrap;
- gap: 1rem;
-}
-
-
-.footer a:focus-visible {
-
-
- outline: 3px solid #ff6b35;
- outline-offset: 3px;
-}
-
- 
-@media (max-width:768px){
-
-
- header .container{
- flex-wrap: wrap;
- }
-
-
- .menu-toggle{
- display: block;
- }
-
-
- nav{
- display: none;
- width: 100%;
- padding: 1rem 0;
- }
-
-
- .header-actions{
- display: none;
- width: 100%;
- padding-bottom: 1rem;
- justify-content: center;
- }
-
-
- nav ul {
- flex-direction: column;
- align-items: center;
- gap:1rem;
- }
-
-
- .nav-checkbox:checked \~ nav{
- display: block;
- }
-
-
- .nav-checkbox:checked \~ .header-actions{
- display: flex;
- flex-direction: column;
- align-items: center;
- }
-
-
- .vorteile-grid{
-
-
- grid-template-columns:1fr;
- }
-
-
- .produkte-grid {
-
-
- grid-template-columns: 1fr;
- }
- .footer-grid {
-
-
- grid-template-columns: 1fr;
- }
-
-
-}/* Spendenprojekte Seite Layout */
-/* Einführungsbereich mit Überschrift und Text */
 .spendenprojekte {
     padding: 4rem 0;
     text-align: center;
     background-color: var(--color-surface);
 }
 
-/* Hauptüberschrift der Spendenprojekt-Seite */
 .spendenprojekte h2 {
     font-size: 2.5rem;
     margin-bottom: 1rem;
 }
 
-/* Einleitungstext unter der Überschrift */
 .spendenprojekte p {
     max-width: 700px;
     margin: 0 auto;
@@ -557,19 +512,19 @@ footer {
     font-size: 1.1rem;
 }
 
-/* Bereich mit allen Spendenprojekten */
+
 .donation-projects {
     padding: 4rem 0;
 }
 
-/* Liste bzw. Stapel der einzelnen Spendenprojekte */
+
 .donation-list {
     display: flex;
     flex-direction: column;
     gap: 2rem;
 }
 
-/* Eine einzelne Spendenprojekt-Karte */
+
 .donation-card {
     background-color: var(--color-card);
     padding: 2rem;
@@ -578,13 +533,12 @@ footer {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Leichter Effekt, wenn man mit der Maus über eine Karte fährt */
+
 .donation-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
-/* Überschrift eines einzelnen Projekts */
 .donation-card h3 {
     margin-bottom: 1.5rem;
 }
@@ -613,7 +567,7 @@ footer {
     gap: 1rem;
 }
 
-/* Button-ähnlicher Link für "Mehr lesen" */
+
 .read-more-btn {
     display: inline-block;
     padding: 0.75rem 1.25rem;
@@ -625,18 +579,18 @@ footer {
     transition: opacity 0.3s ease;
 }
 
-/* Effekt beim Überfahren des Links */
+
 .read-more-btn:hover {
     opacity: 0.75;
 }
 
-/* Tastaturfokus für den Link, wichtig für Barrierefreiheit */
+
 .read-more-btn:focus-visible {
     outline: 3px solid var(--color-accent);
     outline-offset: 3px;
 }
 
-/* Bereich zum Vorschlagen eines neuen Projekts */
+
 .project-suggestion {
     background-color: var(--color-surface);
     padding: 3rem;
@@ -645,19 +599,19 @@ footer {
     text-align: center;
 }
 
-/* Überschrift im Vorschlagsbereich */
+
 .project-suggestion h3 {
     margin-bottom: 1rem;
 }
 
-/* Textabsätze im Vorschlagsbereich */
+
 .project-suggestion p {
     max-width: 700px;
     margin: 0 auto 1rem;
     color: var(--color-secondary);
 }
 
-/* Button zum Öffnen der Kontaktseite */
+
 .project-suggestion-button {
     display: inline-block;
     margin-top: 1rem;
@@ -670,31 +624,25 @@ footer {
     transition: opacity 0.3s ease;
 }
 
-/* Effekt beim Überfahren des Buttons */
 .project-suggestion-button:hover {
     opacity: 0.75;
 }
 
-/* Tastaturfokus für den Button */
+
 .project-suggestion-button:focus-visible {
     outline: 3px solid #ff6b35;
     outline-offset: 3px;
 }
 
 
+/* =========================================================
+   PRODUKTÜBERSICHT
+========================================================= */
 
 body:has(.product-layout) section,
 body:has(.product-detail-page) section {
     border: 0;
     min-height: 0;
-}
-
-.header-content {
-    min-height: 85px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
 }
 
 body:has(.product-layout) .hero {
@@ -705,39 +653,15 @@ body:has(.product-layout) .hero {
     text-align: left;
 }
 
-.hero-content {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center;
-    gap: 3rem;
-}
-
-.eyebrow {
-    color: var(--color-accent);
-    font-size: 0.95rem;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.hero-text h2 {
-    margin: 1rem 0;
-    font-size: clamp(2.8rem, 5vw, 4.5rem);
-    line-height: 1.05;
-}
-
-.hero-text p {
-    max-width: 500px;
-    margin-bottom: 2rem;
-    color: var(--color-secondary);
-    font-size: 1.2rem;
-}
-
 .product-layout {
     display: grid;
     grid-template-columns: 220px minmax(0, 1fr);
     gap: 2rem;
     align-items: start;
 }
+
+
+/* ---------- Filter ---------- */
 
 .product-filter {
     display: flex;
@@ -801,6 +725,10 @@ body:has(.product-layout) .hero {
     cursor: pointer;
 }
 
+
+/* ---------- Produktliste ---------- */
+
+
 .product-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -860,6 +788,9 @@ body:has(.product-layout) .hero {
     display: flex;
 }
 
+
+/* ---------- Produktbilder ---------- */
+
 .product-variant-image {
     position: relative;
     display: flex;
@@ -868,6 +799,14 @@ body:has(.product-layout) .hero {
     justify-content: center;
     padding: 1rem;
     background: var(--color-image-bg);
+}
+
+.product-variant-image img {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: 165px;
+    object-fit: contain;
 }
 
 .other-color-swatches {
@@ -898,13 +837,6 @@ body:has(.product-layout) .hero {
     box-shadow: 0 1px 4px rgba(29, 41, 63, 0.2);
 }
 
-.product-variant-image img {
-    display: block;
-    width: 100%;
-    max-width: 220px;
-    height: 165px;
-    object-fit: contain;
-}
 
 .color-swatch {
     display: inline-block;
@@ -942,6 +874,11 @@ body:has(.product-layout) .hero {
 .color-swatch.colorful {
     background: linear-gradient(135deg, #171717 0%, #ffffff 25%, #287bd8 45%, #42a66b 60%, #f4d343 75%, #ed75a8 100%);
 }
+
+
+
+/* ---------- Produktinformationen ---------- */
+
 
 .product-info {
     display: flex;
@@ -992,18 +929,10 @@ body:has(.product-layout) .hero {
     background: var(--color-accent);
 }
 
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-    padding: 0;
-    margin: -1px;
-}
-/* SockMate product detail page styles */ 
+
+/* =========================================================
+   PRODUKTDETAILSEITE
+========================================================= */
 
 .product-detail-page {
     padding: 2rem 0 5rem;
@@ -1033,6 +962,7 @@ body:has(.product-layout) .hero {
     display: grid;
 }
 
+
 .product-detail-breadcrumb {
     margin-bottom: 1.5rem;
     color: var(--color-secondary);
@@ -1048,12 +978,16 @@ body:has(.product-layout) .hero {
     text-decoration: none;
 }
 
+/* Layout */
+
 .product-detail-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
     align-items: start;
     gap: 2rem;
 }
+
+/* Galerie */
 
 .product-detail-gallery,
 .product-detail-info {
@@ -1098,6 +1032,7 @@ body:has(.product-layout) .hero {
     height: 54px;
     object-fit: contain;
 }
+
 
 .detail-color-radio:checked + .detail-color-option {
     border-color: var(--color-accent);
@@ -1158,6 +1093,8 @@ body:has(.product-layout) .hero {
     display: block;
 }
 
+/* Produktinformationen */
+
 .product-detail-info {
     padding: 2rem;
 }
@@ -1213,6 +1150,11 @@ body:has(.product-layout) .hero {
     color: var(--color-on-accent);
 }
 
+
+/* =========================================================
+    FEATURES-BEREICH
+========================================================= */
+
 .features {
     padding: 2rem 0 4rem;
 }
@@ -1259,82 +1201,9 @@ body:has(.product-layout) .hero {
     font-size: 0.9rem;
 }
 
-.charity p {
-    margin-bottom: 1.5rem;
-    color: var(--color-secondary);
-}
-
-.footer-brand h2 {
-    margin-bottom: 1rem;
-    font-size: 2rem;
-}
-
-.footer-brand p {
-    max-width: 300px;
-}
-
-
-/* Responsive Anpassung für kleine Bildschirme */
-
-
-
-
-
-.sock-animation{
- font-size: 3.5rem;
- display: flex;
- justify-content: center;
- align-items: center;
- gap: 2rem;
- margin-bottom: 1rem;
- }
-
-
- .left-sock{
- display: inline-block;
- animation: snapLeft 2.5s ease-in-out infinite alternate;
- }
-
-
- .right-sock{
- display: inline-block;
- transform: scaleX(-1);
- animation: snapRight 2.5s ease-in-out infinite alternate;
- }
-
-
- .clip-spark{
- font-size: 1.8rem;
- opacity: 0;
- animation: sparkPop 2.5s ease-in-out infinite alternate;
- }
-
-
- @keyframes snapLeft{
- 0%, 20% {transform: translateX(-25px) rotate(-15deg);}
- 80%, 100% {transform: translateX(15px) rotate(0deg);}
- }
- 
- @keyframes snapRight{
- 0%, 20% {transform: scale(-1) translateX(-25px) rotate(-15deg);}
- 80%, 100% {transform: scale(-1) translateX(15px) rotate(0deg);}
- }
-
-
- @keyframes sparkPop {
- 0%, 65% {opacity: 0; transform: scale(0.5);}
- 85%, 100% {opacity: 1; transform: scale(1.3);}
- }
-
-
- @keyframes fadeInUp{
- 0% { opacity: 0; transform: translateY(30px);}
- 100% {opacity: 1; transform: translateY(0);}
- }
-
- /* =========================================================
- Warenkorb
- ========================================================= */
+/* =========================================================
+   WARENKORB
+========================================================= */
 
 .cart {
  padding-block: var(--space-lg) var(--space-section);
@@ -1351,7 +1220,9 @@ body:has(.product-layout) .hero {
 }
 
 
-/* Breadcrumbs */
+/* ---------- Breadcrumbs ---------- */
+
+
 .breadcrumbs ol {
  list-style: none;
  display: flex;
@@ -1371,8 +1242,8 @@ body:has(.product-layout) .hero {
  font-weight: normal;
 }
 
+/* ---------- Layout ---------- */
 
-/* Warenkorb-Layout */
 .cart-layout {
  display: grid;
  grid-template-columns: minmax(0, 1fr);
@@ -1384,6 +1255,8 @@ body:has(.product-layout) .hero {
  min-width: 0;
 }
 
+/* ---------- Tabelle ---------- */
+
 .cart-table-wrapper {
  overflow-x: auto;
 }
@@ -1392,11 +1265,6 @@ body:has(.product-layout) .hero {
  outline: 3px solid var(--color-focus);
  outline-offset: 3px;
 }
-
-
-/* =========================================================
- Warenkorb-Tabelle
- ========================================================= */
 
 .cart-table {
  width: 100%;
@@ -1425,43 +1293,6 @@ body:has(.product-layout) .hero {
 .cart-table tbody th {
  font-weight: normal;
 }
-
-
-/* =========================================================
- Produktdarstellung
- ========================================================= */
-
-.cart-product {
- display: flex;
- align-items: center;
- gap: var(--space-sm);
-}
-
-.cart-product img {
- width: 88px;
- height: auto;
- max-height: 88px;
- object-fit: contain;
- border-radius: var(--radius-small);
- background-color: var(--color-surface);
- flex-shrink: 0;
-}
-
-.cart-product-name {
- display: block;
- font-weight: bold;
-}
-
-.cart-product-variant {
- display: block;
- font-size: 0.9rem;
- color: var(--color-secondary);
-}
-
-
-/* =========================================================
- Mengenfeld
- ========================================================= */
 
 .cart-table input[type="number"] {
  width: 4.5rem;
@@ -1495,9 +1326,37 @@ body:has(.product-layout) .hero {
 }
 
 
-/* =========================================================
- Warenkorb-Buttons
- ========================================================= */
+/* ---------- Produkte ---------- */
+
+.cart-product {
+ display: flex;
+ align-items: center;
+ gap: var(--space-sm);
+}
+
+.cart-product img {
+ width: 88px;
+ height: auto;
+ max-height: 88px;
+ object-fit: contain;
+ border-radius: var(--radius-small);
+ background-color: var(--color-surface);
+ flex-shrink: 0;
+}
+
+.cart-product-name {
+ display: block;
+ font-weight: bold;
+}
+
+.cart-product-variant {
+ display: block;
+ font-size: 0.9rem;
+ color: var(--color-secondary);
+}
+
+
+/* ---------- Aktionen ---------- */
 
 .cart-actions {
  display: flex;
@@ -1541,9 +1400,8 @@ body:has(.product-layout) .hero {
 }
 
 
-/* =========================================================
- Zusammenfassung
- ========================================================= */
+
+/* ---------- Summary ---------- */
 
 .cart-summary {
  background-color: var(--color-surface);
@@ -1584,10 +1442,27 @@ body:has(.product-layout) .hero {
  margin-block-start: var(--space-xs);
 }
 
+.cart-summary details {
+ margin-block-start: var(--space-md);
+ border-block-start: 1px solid var(--color-border);
+ padding-block-start: var(--space-sm);
+}
 
-/* =========================================================
- Gutscheincode
- ========================================================= */
+.cart-summary summary {
+ cursor: pointer;
+ font-weight: bold;
+ font-size: 0.95rem;
+}
+
+.cart-summary details p {
+ margin-block-start: var(--space-xs);
+ font-size: 0.9rem;
+ color: var(--color-secondary);
+}
+
+
+/* ---------- Voucher ---------- */
+
 
 .voucher-form {
  margin-block-start: var(--space-md);
@@ -1627,9 +1502,8 @@ body:has(.product-layout) .hero {
 }
 
 
-/* =========================================================
- Zur Kasse
- ========================================================= */
+/* ---------- Checkout ---------- */
+
 
 .checkout-button {
  display: block;
@@ -1652,85 +1526,10 @@ body:has(.product-layout) .hero {
 }
 
 
-/* =========================================================
- Versand und Rückgabe
- ========================================================= */
-
-.cart-summary details {
- margin-block-start: var(--space-md);
- border-block-start: 1px solid var(--color-border);
- padding-block-start: var(--space-sm);
-}
-
-.cart-summary summary {
- cursor: pointer;
- font-weight: bold;
- font-size: 0.95rem;
-}
-
-.cart-summary details p {
- margin-block-start: var(--space-xs);
- font-size: 0.9rem;
- color: var(--color-secondary);
-}
-
 
 /* =========================================================
- Responsive Design
- ========================================================= */
-
-/* Ab 768px */
-@media (min-width: 768px) {
-
- .cart-actions {
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  text-align: start;
- }
-
-}
-
-
-
-/* =========================================================
- Reduzierte Bewegung
- ========================================================= */
-
- /* Ab 1024px */
-@media (min-width: 1024px) {
-
- .cart .container > h2 {
-  font-size: 2.5rem;
- }
-
- .cart-layout {
-  grid-template-columns: minmax(0, 1fr) 20rem;
- }
-
- .cart-summary {
-  padding: var(--space-md);
-  position: sticky;
-  top: 110px;
- }
-
- .cart-product img {
-  width: 96px;
-  max-height: 96px;
- }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-
- .cart *,
- .cart *::before,
- .cart *::after {
-  transition: none;
-  animation: none;
- }
-
-}
+   KONTAKTSEITE
+========================================================= */
 
 
 .contact-info {
@@ -1800,37 +1599,10 @@ form textarea:focus-visible {
 }
 
 
-.impressum {
-    text-align: left;
-    margin-bottom: 2rem;
-    background-color:transparent;
-    color:var(--color-primary);
-    border: none;
-}
+/* =========================================================
+   ÜBER UNS
+========================================================= */
 
-.impressum h2 {
-    margin-bottom: 0.5rem;
-    margin-top: 2rem;
-    font-size: 2rem;
-    text-align: left;
-}
-
-.impressum h3 {
-    margin-bottom: 2rem;
-    text-align: left;
-}
-
-.impressum p {
-    margin-bottom: 1rem;
-    line-height: 1.6;
-
-}
-
-.impressum address {
-    margin-bottom: 1rem;
-    line-height: 1.6;
-
-}
 
 .about-section h2 {
     margin-bottom: 2rem;
@@ -1866,13 +1638,162 @@ form textarea:focus-visible {
     border-radius: 10px;
 }
 
+
+/* =========================================================
+   IMPRESSUM
+========================================================= */
+
+
+.impressum {
+    text-align: left;
+    margin-bottom: 2rem;
+    background-color:transparent;
+    color:var(--color-primary);
+    border: none;
+}
+
+.impressum h2 {
+    margin-bottom: 0.5rem;
+    margin-top: 2rem;
+    font-size: 2rem;
+    text-align: left;
+}
+
+.impressum h3 {
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.impressum p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+
+}
+
+.impressum address {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+
+footer {
+ background-color: var(--color-footer);
+ padding: 5rem 0 2rem;
+ color: white;
+}
+
+
+.footer-grid {
+ display: grid;
+ grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+ gap: 4rem;
+}
+
+
+.footer-links ul {
+ list-style: none;
+ padding: 0;
+}
+
+
+.footer-links a {
+ color: #cfcfcf;
+ text-decoration: none;
+ transition: color 0.3s ease;
+}
+
+
+.footer-links a:hover {
+ color: white;
+}
+
+
+.footer-links h3 {
+ margin-bottom: 1rem;
+ color: white;
+}
+
+
+.footer-links li {
+ margin-bottom: 0.75rem;
+}
+
+
+.footer-bottom {
+ padding-top: 2rem;
+ margin-top: 3rem;
+ border-top: 1px solid rgb(255,255,255,0.15);
+ display:flex;
+ justify-content: space-between;
+ flex-wrap: wrap;
+ gap: 1rem;
+}
+
+
+.footer a:focus-visible {
+ outline: 3px solid #ff6b35;
+ outline-offset: 3px;
+}
+
+
+
+
+.footer-brand h2 {
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+.footer-brand p {
+    max-width: 300px;
+}
+
+
+/* =========================================================
+   ANIMATIONEN
+========================================================= */
+
+
+ @keyframes snapLeft{
+ 0%, 20% {transform: translateX(-25px) rotate(-15deg);}
+ 80%, 100% {transform: translateX(15px) rotate(0deg);}
+ }
+ 
+ @keyframes snapRight{
+ 0%, 20% {transform: scale(-1) translateX(-25px) rotate(-15deg);}
+ 80%, 100% {transform: scale(-1) translateX(15px) rotate(0deg);}
+ }
+
+
+ @keyframes sparkPop {
+ 0%, 65% {opacity: 0; transform: scale(0.5);}
+ 85%, 100% {opacity: 1; transform: scale(1.3);}
+ }
+
+
+ @keyframes fadeInUp{
+ 0% { opacity: 0; transform: translateY(30px);}
+ 100% {opacity: 1; transform: translateY(0);}
+ }
+
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+
+ 
 @media (max-width:768px){
 
-    header .container{
-        flex-wrap: wrap;
-    }
+ /* Header & Navigation */
 
-    .menu-toggle{
+  .menu-toggle{
         display: block;
     }
 
@@ -1905,23 +1826,34 @@ form textarea:focus-visible {
         align-items: center;
     }
 
-    .vorteile-grid{
+    .header-content {
+        flex-direction: column;
+        gap: 1rem;
+    }
 
+    header .container{
+        flex-wrap: wrap;
+    }
+
+
+
+ /* Startseite */
+
+    .vorteile-grid{
         grid-template-columns:1fr;
     }
 
-     .produkte-grid {
-
+    .produkte-grid {
         grid-template-columns: 1fr;
     }
+
     .footer-grid {
-
         grid-template-columns: 1fr;
     }
-    .header-content {
-        flex-wrap: wrap;
-        padding: 1rem 0;
-    }
+
+
+  /* Produktübersicht */
+   
 
     .product-layout {
         grid-template-columns: 1fr;
@@ -1935,6 +1867,15 @@ form textarea:focus-visible {
         align-items: flex-start;
     }
 
+   
+    .product-list {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Features */
+
+
     .features-content {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1942,20 +1883,20 @@ form textarea:focus-visible {
     .feature-card:nth-child(2n) {
         border-left: 0;
     }
-    .product-list {
+
+    .features-content {
         grid-template-columns: 1fr;
-    }
-    .header-content {
-        flex-direction: column;
-        gap: 1rem;
+        padding: 1.5rem;
     }
 
-    body:has(.product-layout) nav ul,
-    body:has(.product-detail-page) nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 1rem;
+    .feature-card {
+        border-top: 1px solid var(--color-border);
+        border-left: 0;
     }
+
+
+
+    /* Produktdetails */
 
     .product-detail-grid {
         grid-template-columns: 1fr;
@@ -1969,43 +1910,101 @@ form textarea:focus-visible {
         min-height: 300px;
     }
 
+
     .detail-product-image {
         height: 280px;
     }
 
+    
     .product-detail-info {
         padding: 1.5rem;
     }
 
-    .features-content {
-        grid-template-columns: 1fr;
-        padding: 1.5rem;
+    body:has(.product-layout) nav ul,
+    body:has(.product-detail-page) nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
     }
+    
 
-    .feature-card {
-        border-top: 1px solid var(--color-border);
-        border-left: 0;
-    }
+    /* Spendenprojekte */
 
     .donation-content {
         flex-direction: column;
     }
-    /* Bilder werden auf Handys kleiner dargestellt */
+    
     .donation-image {
         width: 100%;
     }
 
-    /* Karten erhalten weniger Innenabstand */
     .donation-card {
         padding: 1.5rem;
     }
 
-    /* Der Vorschlagsbereich wird kompakter */
     .project-suggestion {
         padding: 2rem;
     }
 
 }
+
+@media (min-width: 1024px) {
+
+ .cart .container > h2 {
+  font-size: 2.5rem;
+ }
+
+ .cart-layout {
+  grid-template-columns: minmax(0, 1fr) 20rem;
+ }
+
+ .cart-summary {
+  padding: var(--space-md);
+  position: sticky;
+  top: 110px;
+ }
+
+ .cart-product img {
+  width: 96px;
+  max-height: 96px;
+ }
+
+}
+
+@media (min-width: 768px) {
+
+ .cart-actions {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  text-align: start;
+ }
+
+}
+
+
+
+
+/* =========================================================
+ Reduzierte Bewegung
+ ========================================================= */
+
+
+@media (prefers-reduced-motion: reduce) {
+
+ .cart *,
+ .cart *::before,
+ .cart *::after {
+  transition: none;
+  animation: none;
+ }
+
+}
+
+
+/* =========================================================
+   DARK MODE
+========================================================= */
 
 @media (prefers-color-scheme: dark) {
     :root{
