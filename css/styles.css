@@ -107,9 +107,6 @@ section {
 
 header {
  
- background-color: var(--color-surface);
-
-
  position: sticky;
  top: 0;
  z-index: 1000;
@@ -128,13 +125,6 @@ header .container {
  min-height: 80px;
 }
 
-.header-content {
-    min-height: 85px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-}
 
 
 .logo img {
@@ -186,8 +176,6 @@ nav ul {
  display: flex;
  gap: 2rem;
 }
-
-
 
 
 .header-actions {
