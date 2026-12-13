@@ -1854,9 +1854,6 @@ footer {
         grid-template-columns: 1fr;
     }
 
-    .product-detail-grid {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
 
     .product-filter {
         align-items: flex-start;
