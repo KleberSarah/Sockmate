@@ -2000,7 +2000,7 @@ footer {
 
 @media (prefers-color-scheme: dark) {
     :root{
-        --color-primary: #050505;
+        --color-primary: #E8F5E9;
         --color-secondary: #A9C7B5;
         --color-background: #0F1512;
         --color-surface: #18221D;
