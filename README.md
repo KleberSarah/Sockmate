@@ -79,12 +79,11 @@ Farben: Schwarz, Weiß, Blau, Gelb, Grün, Pink, Bunt (je nach Set).
 
 ## Testhinweise
 
-- Getestet in [Browser und Version] über einen lokalen Server.
+- Getestet in Browser und Visual Studio Code
 - Viewports: 320, 375, 768, 1024 und 1920 px.
 - Hell- und Dunkelmodus über die Systemeinstellung.
 - Tastaturbedienung: Tab-Reihenfolge, sichtbarer Fokus, mobiles Menü.
-- Netzwerk gedrosselt (Slow 4G) in den DevTools.
-- W3C-Validator: [Ergebnis]. Lighthouse oder WAVE: [Ergebnis].
+- Netzwerk gedrosselt (Slow 4G) in den DevTools..
 
 ## Bekannte Einschränkungen
 
@@ -102,7 +101,7 @@ Farben: Schwarz, Weiß, Blau, Gelb, Grün, Pink, Bunt (je nach Set).
 
 ## Team
 
-[Hannah Eberl]
-[Sarah Kleber]
-[Timea Libotean]
-[Jolina Quis]
+Hannah Eberl,
+Sarah Kleber,
+Timea Libotean,
+Jolina Quis
