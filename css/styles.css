@@ -128,8 +128,15 @@ header .container {
 
 
 .logo img {
- height: 50px;
+ height: 100px;
  width: auto;
+}
+
+.logo-dark {
+ display: none;
+}
+
+.logo-light {
  display: block;
 }
 
@@ -1777,7 +1784,7 @@ footer {
 
 
  
-@media (max-width:768px){
+@media (max-width:950px){
 
  /* Header & Navigation */
 
@@ -1996,7 +2003,7 @@ footer {
 
 @media (prefers-color-scheme: dark) {
     :root{
-        --color-primary: #E8F5E9;
+        --color-primary: #050505;
         --color-secondary: #A9C7B5;
         --color-background: #0F1512;
         --color-surface: #18221D;
@@ -2014,5 +2021,13 @@ footer {
         --color-footer: #090D0B;
         --color-on-accent: #0F1512;
         --color-on-primary: #0F1512;
+    }
+
+    .logo-light{
+        display: none;
+    }
+
+    .logo-dark{
+        display: block;
     }
 }
