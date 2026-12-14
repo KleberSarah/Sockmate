@@ -1214,29 +1214,6 @@ body:has(.product-layout) .hero {
  margin-block-end: var(--space-lg);
 }
 
-
-/* ---------- Breadcrumbs ---------- */
-
-
-.breadcrumbs ol {
- list-style: none;
- display: flex;
- flex-wrap: wrap;
- gap: var(--space-xs);
- margin-block-end: var(--space-md);
- font-size: 0.9rem;
-}
-
-.breadcrumbs li + li::before {
- content: "/";
- margin-inline-end: var(--space-xs);
- color: var(--color-secondary);
-}
-
-.breadcrumbs a {
- font-weight: normal;
-}
-
 /* ---------- Layout ---------- */
 
 .cart-layout {
